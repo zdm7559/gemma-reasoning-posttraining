@@ -1,0 +1,34 @@
+{
+  "model": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "quantization": {
+    "bits": 4,
+    "type": "nf4",
+    "double_quantization": true,
+    "compute_dtype": "bfloat16",
+    "quantization_storage": "uint8",
+    "skip_modules": ["lm_head"]
+  },
+  "attention": "sdpa",
+  "total_token_limit": 8704,
+  "max_new_tokens": "8704 - number of input tokens",
+  "do_sample": false,
+  "temperature": null,
+  "top_p": null,
+  "top_k": null,
+  "eos_tokens": [
+    {"id": 1, "text": "<eos>"},
+    {"id": 106, "text": "<turn|>"},
+    {"id": 50, "text": "<|tool_response>"}
+  ],
+  "suppress_tokens": [258883, 258882],
+  "expected_samples": 1424,
+  "per_category_counts": {
+    "bit_manipulation": 239,
+    "equation_transformation": 233,
+    "numeral_system": 236,
+    "physics_gravity": 240,
+    "text_cipher": 237,
+    "unit_conversion": 239
+  }
+}

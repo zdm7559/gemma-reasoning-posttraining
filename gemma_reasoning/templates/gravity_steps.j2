@@ -1,0 +1,40 @@
+{% set steps = [] %}
+{% do steps.append("We need to determine the falling distance using d = k*t^2. Let me find k from the examples.") %}
+{% do steps.append("I will put my final answer inside \\boxed{}.") %}
+{% do steps.append("") %}
+{% for example in examples %}
+{% do steps.append("t = " ~ example.time_text ~ "s, d = " ~ example.distance_text ~ "m:") %}
+{% do steps.append("t^2 = " ~ example.time_text ~ " * " ~ example.time_text ~ ":") %}
+{% for step in example.square_steps %}
+{% do steps.append(step.left_text ~ " " ~ step.operator ~ " " ~ step.right_text ~ " = " ~ step.result_text) %}
+{% endfor %}
+{% if example.show_square_result_line %}
+{% do steps.append("= " ~ example.time_squared_full_text) %}
+{% endif %}
+{% do steps.append("k = " ~ example.distance_text ~ " / " ~ example.time_text ~ "^2 = " ~ example.distance_truncated ~ " / " ~ example.time_squared_full_text ~ " = " ~ example.distance_cast ~ " / " ~ example.time_squared_cast) %}
+{% for step in example.division_steps %}
+{% do steps.append("= " ~ step.accumulator_text ~ " + " ~ step.scale_text ~ " * " ~ step.current_numerator ~ " / " ~ step.denominator) %}
+{% endfor %}
+{% do steps.append("= " ~ example.k_text) %}
+{% do steps.append("") %}
+{% endfor %}
+{% do steps.append("k values: " ~ (k_values | join(", "))) %}
+{% do steps.append("k values (sorted): " ~ (sorted_k_values | join(", "))) %}
+{% do steps.append("The median k is " ~ median_k_text ~ ".") %}
+{% do steps.append("") %}
+{% do steps.append("For t = " ~ query_time_text ~ ":") %}
+{% do steps.append("t^2 = " ~ query_time_text ~ " * " ~ query_time_text ~ ":") %}
+{% for step in query_square_steps %}
+{% do steps.append(step.left_text ~ " " ~ step.operator ~ " " ~ step.right_text ~ " = " ~ step.result_text) %}
+{% endfor %}
+{% do steps.append("= " ~ query_time_squared_text) %}
+{% do steps.append("") %}
+{% do steps.append("d = " ~ median_k_display ~ " * " ~ query_time_squared_text ~ ":") %}
+{% for step in query_distance_steps %}
+{% do steps.append(step.left_text ~ " " ~ step.operator ~ " " ~ step.right_text ~ " = " ~ step.result_text) %}
+{% endfor %}
+{% do steps.append("= " ~ prediction) %}
+{% do steps.append("") %}
+{% do steps.append("I will now return the answer in \\boxed{}") %}
+{% do steps.append("The answer in \\boxed{–} is \\boxed{" ~ prediction ~ "}") %}
+{{ steps | join('\n') }}

@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# Frozen data, checkpoints and experiment archives stay local.
+# ---------------------------------------------------------------------------
+data/
+reference_eval/
+outputs/
+outputs/learning-log.md
+runs/
+scripts/rlvr/bank/
+docs/learning-log.md
+
+# ---------------------------------------------------------------------------
+# Large binaries, model weights, logs and tabular outputs
+# ---------------------------------------------------------------------------
+*.zip
+*.tar
+*.tgz
+*.gz
+*.7z
+*.rar
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.h5
+*.msgpack
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.jsonl
+*.csv
+*.ipynb
+*.log
+*.out
+*.mp4
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# ---------------------------------------------------------------------------
+# Python / tooling caches and environments
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Local secrets / editor state
+# ---------------------------------------------------------------------------
+.env
+.env.*
+.idea/
+.vscode/
+
+checkpoint-*/
+checkpoints/
+events.out.tfevents.*
+wandb/
+*.key
+*.pem

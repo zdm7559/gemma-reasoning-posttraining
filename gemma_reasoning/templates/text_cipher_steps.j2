@@ -1,0 +1,15 @@
+We need to decrypt the query using character mappings confirmed by aligned example word pairs.
+I will put my final answer inside \boxed{}.
+
+Confirmed character substitution map:
+{% for cch, pch in cipher_to_plain.items() %}
+  {{ cch }} -> {{ pch }}
+{% endfor %}
+
+Decoding query words:
+{% for cword, pword in decoded_words %}
+  {{ cword }} -> {{ pword }}
+{% endfor %}
+
+Decrypted text: {{ prediction }}
+The answer in \boxed{–} is \boxed{{ "{" }}{{ prediction }}{{ "}" }}

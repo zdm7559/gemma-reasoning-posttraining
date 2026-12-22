@@ -1,0 +1,43 @@
+{
+  "model": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "seed": 42,
+  "epochs": 1,
+  "microbatch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "effective_batch_size": 16,
+  "optimizer_steps": 13750,
+  "warmup_steps": 688,
+  "optimizer": "AdamW8bit",
+  "lr_scheduler_type": "cosine",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "max_sequence_length": 8704,
+  "packing": false,
+  "truncation": false,
+  "gradient_checkpointing": true,
+  "bf16": true,
+  "use_cache": false,
+  "loss": "Causal CE over assistant tokens only. Micro-batch means are weighted by supervised token count over the global optimizer group.",
+  "lora": {
+    "r": 32,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "modules": 328,
+    "trainable_parameters": 131137536
+  },
+  "quantization": {
+    "bits": 4,
+    "type": "NF4",
+    "double_quantization": true,
+    "compute_dtype": "bfloat16",
+    "quantized_linear_modules": 331
+  },
+  "data": {
+    "rows": 220000,
+    "validation_rows": 1424,
+    "max_sequence_length_observed": 8379
+  }
+}

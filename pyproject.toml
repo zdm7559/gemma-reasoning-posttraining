@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemma-reasoning-posttraining"
+version = "0.1.0"
+description = "Deterministic Long-CoT synthesis, QLoRA SFT and group-relative online RLVR for structured reasoning"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "PyYAML",
+  "Jinja2",
+  "joblib",
+  "tqdm",
+  "tokenizers",
+  "torch>=2.6",
+]
+
+[project.optional-dependencies]
+# QLoRA SFT (also used by the RLVR policy trainer through the local trial archive)
+train = [
+  "transformers>=5.18",
+  "peft>=0.21",
+  "bitsandbytes>=0.48",
+  "safetensors",
+  "datasets",
+  "accelerate>=1.10",
+  "pynvml",
+]
+# vLLM sampling / evaluation stack. The reported runs used vLLM 0.32.0+cu129.
+infer = [
+  "vllm==0.32.0",
+  "transformers>=5.18",
+  "bitsandbytes>=0.48",
+  "setproctitle",
+]
+dev = [
+  "pytest",
+]
+
+[tool.setuptools]
+package-dir = { gemma_reasoning = "gemma_reasoning/src/gemma_reasoning" }
+
+[tool.setuptools.packages.find]
+where = ["gemma_reasoning/src", "."]
+namespaces = false
+include = ["gemma_reasoning", "gemma_reasoning.*", "scripts", "scripts.*"]
+

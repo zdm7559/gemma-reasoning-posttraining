@@ -1,0 +1,20 @@
+We need to deduce the 8-bit transformation by matching each output bit column across the examples.
+I will put my final answer inside \boxed{}.
+
+Input columns:
+{% for col in input_columns %}
+  I{{ loop.index0 }} = {{ col }}
+{% endfor %}
+
+Output columns:
+{% for col in output_columns %}
+  O{{ loop.index0 }} = {{ col }}
+{% endfor %}
+
+Matched bit rules and evaluation on query {{ query_bits }}:
+{% for item in rule_matches %}
+  o{{ item.output_bit }} = {{ item.rule_name }} -> {{ item.query_value }}
+{% endfor %}
+
+Combining bits o0..o7 gives {{ prediction }}.
+The answer in \boxed{–} is \boxed{{ "{" }}{{ prediction }}{{ "}" }}
