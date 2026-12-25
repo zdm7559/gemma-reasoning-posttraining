@@ -2,7 +2,7 @@
 
 **Gemma 4 12B-IT 在 1,424 题全量验证集上的准确率从 3.30% 提升到 90.80%。** 项目覆盖六类推理任务的轨迹合成、QLoRA 监督微调和在线 RLVR，四卡整轮采样吞吐达到约 2,363 tok/s。
 
-[实验对照](docs/RESULTS.md) · [通道协议](docs/PROTOCOL.md) · [CPU 测试](#复现与测试) · [训练代码](scripts/)
+[实验对照](docs/RESULTS.md) · [补充验证](docs/RESULTS.md#深度补充验证与审计) · [通道协议](docs/PROTOCOL.md) · [CPU 测试](#复现与测试) · [训练代码](scripts/)
 
 ## 项目背景与核心问题
 
@@ -25,6 +25,12 @@
 | RLVR mixed | mixed 全量验证集（1,424） | 1,290/1,424 = **90.59%** | 全量验证集抗遗忘校验 |
 
 开发集用于训练阶段选模，封存集用于独立评估截断改善与精度变化，mixed 验证集用于检验跨题型保持；完整 RLVR 消融表（学习率 / 超长策略 / 组大小 / 轮次）与工程测量见 [docs/RESULTS.md](docs/RESULTS.md)。
+
+### 补充验证选摘（[docs/RESULTS.md](docs/RESULTS.md#深度补充验证与审计)）
+
+- **SFT 严格评分与题型拆解**：在 1,424 题上切换至 Token-ID 严格 Final（口径 B）与严格 RLVR 盒（口径 C）后，Base 从 3.30% 降至 **0.63% / 0.00%**，S0 仍稳守 **90.73% / 90.31%**（0 格式错误），SFT 净提升反扩至 **+90.10 / +90.31 pp**；S0 全部 61 题截断 100% 集中于纯符号方程。
+- **隐藏规则反事实配对验证**：求解器构造 100 对 / 200 题零歧义同输入反事实题对，S0 配对全对率达 **77.0%**（单位换算 **92.0%**、0 同答；数字方程 **62.0%**），200 题 0 截断、0 协议违规。
+- **RLVR 机制与截断审计**：在 Exp4 实际入选组（640 组 / 2,560 回答）上离线同分布复算（与 `steps.jsonl` 误差 `0.000000`），证实 `Soft=0.5` 将前 20 轮优势反转压至 **0.00%**、`filter` 会清空 **50.31%** 题组负反馈、`pstdev` 放大极端组最高 **2.79×**；`dev_256` 8 策略 2,048 条预测中 **100.0%** 截断为 `finish_reason=="length"` 真实触顶。
 
 ## 系统架构
 
@@ -98,19 +104,20 @@ flowchart LR
 │   ├── scripts/assemble_shards.py    # JSONL 分片合并
 │   └── tests/test_pipeline.py
 ├── scripts/
-│   ├── sft/                          # train_full / train_ddp / vllm_support / 评估入口
+│   ├── sft/                          # train_full / train_ddp / vllm_support / 评估与补充验证入口
 │   └── rlvr/                         # runtime、sampling、training、evaluation、analysis
 │       ├── compat.py / runtime.py    # 环境、GPU/进程、跨引擎兼容层
 │       ├── sampling/                 # vLLM engine / scheduler / queueing
 │       ├── training/                 # objective / trainer / baseline
 │       ├── evaluation/               # 指标、选模、最终冻结评估
+│       ├── analysis/                 # 离线对照、反事实与 RLVR 机制审计
 │       └── launch/                   # 四卡启动脚本
 ├── configs/
 │   ├── sft/                          # 训练与评估参数（脱敏摘要）
 │   └── rlvr/                         # 各实验冻结配置
 ├── tests/rlvr/                       # RLVR CPU 数值与队列回归
 └── docs/
-    ├── RESULTS.md                    # 脱敏结果表
+    ├── RESULTS.md                    # 脱敏结果表、RLVR 消融与 5 项深度补充验证
     └── PROTOCOL.md                   # Thinking/Final 协议与 Verifier 边界
 ```
 

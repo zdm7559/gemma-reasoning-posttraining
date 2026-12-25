@@ -15,7 +15,7 @@
 | `training/objective.py` | Token-Level 损失、组相对优势、TIS、PPO 裁剪、DDP 全局 Token 归一化 |
 | `training/trainer.py` | 每轮一个 torchrun：old_logp 冻结、漂移检查、更新、保存与审计 |
 | `evaluation/` | 开发集/探针指标、选模、封存集与 mixed 最终评估 |
-| `analysis/` | 离线的训练/评估记录报告工具 |
+| `analysis/` | 离线的训练/评估记录报告与 RLVR 优势/截断机制审计（含 `supplementary_rlvr.py`） |
 | `launch/` | 四卡实验启动脚本；Python 通过 `GEMMA_RL_PYTHON` 指定 |
 
 ## 运行前必须准备

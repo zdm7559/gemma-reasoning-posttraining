@@ -9,6 +9,9 @@
 | `vllm_support.py` | vLLM worker extension、进程标题和 LoRA Adapter 身份/哈希校验 |
 | `evaluate_base.py` | mixed 全量验证的逐题评分、严格协议诊断与报告汇总 |
 | `resume_validation_vllm.py` | 跨卡共享 journal 的 vLLM 评估入口，支持按题号恢复与复用 |
+| `verifier.py` | 原始 Token-ID Thinking/Final 顺序状态机 Verifier |
+| `supplementary_analysis.py` | SFT 分题型拆解、A/B/C 三口径评分复算与反事实配对构造/打分（CPU） |
+| `supplementary_infer.py` | 基于 NF4 + PEFT 的可断点续跑贪心推理脚本（用于反事实配对实测） |
 
 训练配置摘要见 [`configs/sft/training.json`](../../configs/sft/training.json)，评估解码摘要见 [`configs/sft/evaluation.json`](../../configs/sft/evaluation.json)。完整运行产物（22 万条数据、权重、逐题预测和日志）不随公开仓库分发。
 
